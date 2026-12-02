@@ -281,19 +281,21 @@ fl.run(slow_function, app_name="Async function")
 In the case of async function, you may also set: 
 * `invoke_async_stoppable`(default=False): if true a GUI button will be displayed to stop the async function while it is running.
 
-In this case, you will need to check the flag `invoke_async_shall_stop` in your function to know if the function should stop.
+In this case, call `fl.stop_requested()` in your function to know if it should stop: it returns True once the user clicked the node's Stop button.
 
 **Example:**
 ```python
+@fl.with_fiat_attributes(invoke_async=True, invoke_async_stoppable=True)
 def my_async_function():
     # ...  # some initialization
     while True:  # inner loop of the function processing (can be any form of loop)
         # ...  # some processing
-        if hasattr(my_async_function, "invoke_async_shall_stop") and my_async_function.invoke_async_shall_stop:
-            my_async_function.invoke_async_shall_stop = False  # reset the flag
+        if fl.stop_requested():
             break
         # ... # continue the function processing
 ```
+
+`fl.stop_requested()` works for any function, including a method of a `FunctionWithGui` subclass.
 
 
 Manual Invocation Example
