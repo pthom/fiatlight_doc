@@ -112,7 +112,7 @@ Save / Load user settings
 
 **Automatic user settings saving**
 
-Upon exit, Fiatlight automatically saves the user's settings in a folder named `fiat_settings` in the current directory.
+Upon exit, Fiatlight automatically saves the user's settings in a folder named `fiat_settings`, beside the main script (in a notebook: in the current directory). `FiatRunParams.settings_folder` can choose another folder (see below).
 
 The settings are named after the app_name param passed to `fl.run (if app_name is not set, the settings file will use the name of the main application module)
 
@@ -148,7 +148,8 @@ params = fl.FiatRunParams(
     theme=hello_imgui.ImGuiTheme_.darcula_darker,
     remember_theme=True,  # Save user's theme choice
     top_most=False,
-    delete_settings=False  # Delete settings on startup
+    delete_settings=False,  # Delete settings on startup
+    settings_folder=None,  # None: fiat_settings/ beside the main script
 )
 
 # Then, call
