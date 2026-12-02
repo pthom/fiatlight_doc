@@ -69,6 +69,9 @@ Notes:
 - `present_collapsible` and `edit_collapsible` default to `False` for these
   helpers (small pins), unlike `AnyDataGuiCallbacks` which defaults them to
   `True` (large widgets).
+- Such a widget is drawn on the node's header line, beside the copy button and the
+  pin. Give it an explicit width, small enough to leave them room, e.g.
+  `imgui.progress_bar(fraction, (hello_imgui.em_size(6), 0))`.
 - `make_simple_gui(...)` returns the factory without registering it — useful
   when you want to wire registration yourself.
 
